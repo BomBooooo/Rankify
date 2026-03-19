@@ -1,0 +1,64 @@
+suites:
+  offline_retrieval:
+    dataset_ref: retrieval/offline_eval_v1
+    metrics:
+      - recall_at_10
+  retrieval_latency:
+    dataset_ref: retrieval/latency_smoke_v1
+    metrics:
+      - p95_latency_ms
+  offline_ndcg:
+    dataset_ref: ranking/offline_ndcg_v1
+    metrics:
+      - ndcg_at_10
+  reranking_latency:
+    dataset_ref: ranking/latency_smoke_v1
+    metrics:
+      - p95_latency_ms
+
+domains:
+  retrieval:
+    paths:
+      - rankify/retrievers/**
+      - rankify/indexing/**
+      - examples/retreiver.py
+      - examples/retrieved_dataset.py
+      - examples/indexing.py
+      - examples/indexing_demo.py
+      - examples/test_bm25.py
+      - examples/test_bge.py
+      - examples/test_colbert.py
+      - examples/test_contriever.py
+    required_suites:
+      - offline_retrieval
+      - retrieval_latency
+    blockers:
+      - metric: recall_at_10
+        op: ">="
+        value: 0.70
+      - metric: p95_latency_ms
+        op: "<="
+        value: 250
+    reviewers:
+      - retrieval-owner
+
+  ranking:
+    paths:
+      - rankify/models/**
+      - rankify/metrics/**
+      - rankify/pipeline.py
+      - examples/reranking.py
+      - examples/reranking_example.py
+      - examples/demo.py
+    required_suites:
+      - offline_ndcg
+      - reranking_latency
+    blockers:
+      - metric: ndcg_at_10
+        op: ">="
+        value: 0.80
+      - metric: p95_latency_ms
+        op: "<="
+        value: 400
+    reviewers:
+      - ranking-owner
