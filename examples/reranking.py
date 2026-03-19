@@ -19,7 +19,7 @@ contexts = [
 ]
 document = Document(question=question, answers=answers, contexts=contexts)
 
-# Function to test a reranking model
+# Smoke helper for validating a single reranking model configuration.
 def test_reranking_model(model_category, model_name):
     reranker = None 
     try:
