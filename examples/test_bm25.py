@@ -2,7 +2,7 @@ from rankify.retrievers.bm25_retriever import BM25Retriever
 from rankify.dataset.dataset import Document, Question, Answer
 
 def main():
-    # Initialize retriever with your local index folder
+    # Basic BM25 retrieval smoke example for local index validation.
     retriever = BM25Retriever(
         n_docs=3,
         index_type="wiki",
