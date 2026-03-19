@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Run Rankify indexers on two JSONL corpora.
+Run Rankify indexers on sample JSONL corpora.
 
 Examples
 --------
